@@ -1,0 +1,46 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz 3 — Técnicas Contábeis | Professor Moreira</title><style>
+:root{--bg:#eef3f8;--card:#fff;--blue:#0d47a1;--blue2:#1565c0;--green:#1b8f3a;--red:#c62828;--ink:#172033;--muted:#5c677d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e8f1fb,#f7f9fc);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.wrap{max-width:760px;margin:auto;min-height:100vh;padding:18px 14px 34px}.brand{text-align:center;font-weight:800;color:var(--blue);font-size:15px;letter-spacing:.3px}
+h1{text-align:center;font-size:25px;margin:8px 0 5px;color:#092f6b}.sub{text-align:center;color:var(--muted);margin-bottom:15px}
+.progress{height:10px;background:#d9e2ec;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:linear-gradient(90deg,var(--blue),#42a5f5);transition:.3s}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(30,55,90,.12);border:1px solid #e5eaf0}
+.qnum{font-size:14px;color:var(--blue2);font-weight:bold;margin-bottom:8px}.question{font-size:20px;line-height:1.42;font-weight:750;margin-bottom:17px}
+.option{display:block;width:100%;text-align:left;border:2px solid #dbe3ec;background:#fff;border-radius:14px;padding:14px 13px;margin:10px 0;font-size:16px;line-height:1.35;cursor:pointer;color:var(--ink)}
+.option:hover{border-color:#90b8e8}.option.correct{border-color:var(--green);background:#eaf8ee;color:#126629;font-weight:bold}.option.wrong{border-color:var(--red);background:#fdecec;color:#9c1c1c;font-weight:bold}.option:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:14px;background:#f3f6fa;line-height:1.5}.feedback strong{color:var(--blue)}
+.next{display:none;width:100%;border:0;border-radius:14px;padding:15px;margin-top:16px;background:var(--blue);color:white;font-weight:bold;font-size:17px;cursor:pointer}
+.score{text-align:center;font-size:18px;margin-top:8px;color:var(--muted)}.result{text-align:center}.result h2{font-size:28px;color:var(--blue)}.big{font-size:46px;font-weight:900;color:var(--blue)}
+.home{display:inline-block;margin-top:12px;color:var(--blue);font-weight:bold;text-decoration:none}.footer{text-align:center;color:#778397;font-size:12px;margin-top:20px}
+@media(max-width:480px){.wrap{padding:12px 10px 28px}.card{padding:16px}.question{font-size:18px}.option{font-size:15.5px;padding:13px 11px}h1{font-size:22px}}
+</style></head><body>
+<div class="wrap"><div class="brand">CURSO DE CONTABILIDADE PROFESSOR MOREIRA</div><h1>Quiz 3 — Técnicas Contábeis</h1>
+<div class="sub">Aspectos Introdutórios da Contabilidade • CFC/FGV</div><div class="progress"><div id="bar" class="bar"></div></div>
+<div id="app"></div><div class="footer">Padrão Professor Moreira • Quiz Mobile</div></div>
+<script>
+const questions=[{"q": "O registro cronológico e sistemático dos fatos contábeis em livros próprios corresponde à técnica denominada:", "opts": ["auditoria.", "análise das demonstrações.", "escrituração.", "evidenciação exclusivamente gerencial.", "perícia."], "ans": 2, "comment": "A escrituração registra os fatos contábeis de forma sistemática, tradicionalmente em livros como Diário e Razão."}, {"q": "O método das partidas dobradas está diretamente associado, no contexto das técnicas contábeis, à:", "opts": ["escrituração.", "auditoria independente.", "análise por índices.", "avaliação de mercado.", "fiscalização estatal."], "ans": 0, "comment": "As partidas dobradas constituem método fundamental de registro utilizado na escrituração contábil."}, {"q": "Balanço Patrimonial e Demonstração do Resultado do Exercício são exemplos relacionados à técnica de:", "opts": ["escrituração.", "demonstrações contábeis/evidenciação.", "auditoria.", "análise horizontal exclusivamente.", "inventário físico."], "ans": 1, "comment": "As demonstrações apresentam de forma estruturada informações patrimoniais, financeiras e de desempenho."}, {"q": "O cálculo e a interpretação de índices de liquidez e endividamento caracterizam principalmente:", "opts": ["auditoria.", "escrituração.", "análise das demonstrações contábeis.", "registro no Diário.", "conciliação bancária como técnica autônoma."], "ans": 2, "comment": "A análise de demonstrações decompõe, compara e interpreta dados, utilizando inclusive indicadores de liquidez, rentabilidade e endividamento."}, {"q": "Um profissional examina registros e demonstrações para avaliar sua conformidade com normas aplicáveis. A técnica destacada é:", "opts": ["escrituração.", "auditoria.", "análise econômica.", "demonstração.", "orçamentação."], "ans": 1, "comment": "A auditoria envolve exame e verificação dos registros e demonstrações e sua conformidade com critérios e normas aplicáveis."}, {"q": "Assinale a sequência que contém os quatro pilares operacionais apresentados no estudo introdutório.", "opts": ["Planejamento, orçamento, controle e tributação.", "Escrituração, demonstrações contábeis, análise das demonstrações e auditoria.", "Diário, Razão, Caixa e Inventário.", "Ativo, Passivo, PL e Resultado.", "Mensuração, valuation, perícia e fiscalização."], "ans": 1, "comment": "As quatro técnicas clássicas trabalhadas são escrituração, demonstrações contábeis, análise das demonstrações e auditoria."}, {"q": "Um analista compara a margem líquida de uma companhia nos últimos cinco exercícios. Essa atividade é melhor classificada como:", "opts": ["escrituração.", "auditoria.", "análise das demonstrações.", "registro patrimonial.", "elaboração do Diário."], "ans": 2, "comment": "A comparação temporal de indicadores é típica da análise das demonstrações contábeis."}, {"q": "A elaboração periódica de uma DFC, com apresentação estruturada dos fluxos de caixa, está ligada predominantemente à técnica de:", "opts": ["demonstrações contábeis.", "auditoria.", "escrituração exclusivamente.", "análise por índices.", "controle físico."], "ans": 0, "comment": "A DFC integra o conjunto das demonstrações contábeis e constitui forma estruturada de evidenciação."}, {"q": "A afirmação 'auditoria e análise das demonstrações são sinônimos' é:", "opts": ["correta, porque ambas calculam índices.", "correta, desde que a entidade tenha fins lucrativos.", "incorreta: análise interpreta dados; auditoria examina e verifica evidências e conformidade.", "incorreta apenas para entidades públicas.", "correta quando há Balanço Patrimonial."], "ans": 2, "comment": "São técnicas distintas. A análise busca interpretar a situação e o desempenho; a auditoria examina evidências e conformidade dos registros e demonstrações."}, {"q": "Qual situação representa mais diretamente a escrituração?", "opts": ["Interpretar a evolução do ROE.", "Registrar uma compra de mercadorias no sistema contábil conforme o método aplicável.", "Emitir opinião sobre demonstrações auditadas.", "Comparar índices de duas empresas.", "Estimar o valor de mercado da companhia."], "ans": 1, "comment": "O registro do fato contábil é atividade típica de escrituração."}]; let current=0,score=0,answered=false;
+function render(){
+ answered=false; const x=questions[current]; document.getElementById('bar').style.width=((current)/questions.length*100)+'%';
+ let opts=x.opts.map((o,i)=>`<button class="option" onclick="answer(${i})" id="o${i}"><b>${String.fromCharCode(65+i)})</b> ${o}</button>`).join('');
+ document.getElementById('app').innerHTML=`<div class="card"><div class="qnum">QUESTÃO ${current+1} DE ${questions.length}</div><div class="question">${x.q}</div>${opts}
+ <div id="feedback" class="feedback"></div><button id="next" class="next" onclick="nextQ()">${current===questions.length-1?'Ver resultado final':'Próxima questão →'}</button></div>
+ <div class="score">Acertos: <b>${score}</b></div>`;
+}
+function answer(i){
+ if(answered)return; answered=true; const x=questions[current]; document.querySelectorAll('.option').forEach(b=>b.disabled=true);
+ document.getElementById('o'+x.ans).classList.add('correct'); let ok=i===x.ans;
+ if(!ok) document.getElementById('o'+i).classList.add('wrong'); else score++;
+ let f=document.getElementById('feedback'); f.style.display='block';
+ f.innerHTML=`<strong>${ok?'✓ Resposta correta!':'✗ Resposta incorreta.'}</strong><br><b>Gabarito: ${String.fromCharCode(65+x.ans)}</b><br><br>${x.comment}`;
+ document.getElementById('next').style.display='block';
+}
+function nextQ(){ if(!answered)return; current++; if(current<questions.length) render(); else result(); }
+function result(){
+ document.getElementById('bar').style.width='100%'; let pct=Math.round(score/questions.length*100);
+ let msg=pct>=90?'Excelente desempenho!':pct>=70?'Muito bom! Continue revisando as pegadinhas.':pct>=50?'Bom começo. Revise os comentários e tente novamente.':'Reforce a teoria e refaça a bateria.';
+ document.getElementById('app').innerHTML=`<div class="card result"><h2>Resultado Final</h2><div class="big">${score}/${questions.length}</div><p><b>${pct}% de acertos</b></p><p>${msg}</p>
+ <button class="next" style="display:block" onclick="location.reload()">↻ Refazer quiz</button><a class="home" href="index.html">← Voltar aos 5 quizzes</a></div>`;
+}
+render();
+</script></body></html>
